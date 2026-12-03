@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { LockKeyhole, Pencil } from 'lucide-react';
 import Reveal from '../../../components/ui/Reveal';
 import { adminFormsApi, type AdminFormListItem } from '../../../api/admin/forms';
 import { ApiError } from '../../../api/core/client';
@@ -148,15 +149,18 @@ export default function AdminFormsListPage() {
                   <div className="flex flex-wrap gap-2">
                     <Link
                       to={`/admin/applications?formId=${form.formId}`}
-                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                      title="지원서 비밀번호 인증이 필요합니다"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
                     >
-                      지원서 확인·PDF 출력
+                      지원서 출력
+                      <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
                     </Link>
                     <Link
                       to={`/admin/forms/${form.formId}`}
-                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
                     >
-                      지원서 관리
+                      양식 편집
+                      <Pencil className="size-3.5 shrink-0" aria-hidden="true" />
                     </Link>
                     <button
                       type="button"
