@@ -1,4 +1,5 @@
-import { api, withApiBase } from '../core/client';
+import { withApiBase } from '../core/client';
+import { applicationRequest } from './application-access';
 import type { DepartmentType } from '../../types/recruit';
 
 export type AdminApplicationResultStatus = 'PASS' | 'FAIL' | 'NOT_PUBLISHED';
@@ -44,13 +45,13 @@ export type AdminApplicationResultUpdateRequest = {
 
 export const adminApplicationsApi = {
   list(formId: string) {
-    return api<AdminApplicationListItem[]>(
+    return applicationRequest<AdminApplicationListItem[]>(
       withApiBase(`/admin/forms/${formId}/applications`),
     );
   },
 
   getById(formId: string, applicationId: string) {
-    return api<AdminApplicationDetail>(
+    return applicationRequest<AdminApplicationDetail>(
       withApiBase(`/admin/forms/${formId}/applications/${applicationId}`),
     );
   },
@@ -59,7 +60,7 @@ export const adminApplicationsApi = {
     applicationId: string,
     body: AdminApplicationResultUpdateRequest,
   ) {
-    return api<void>(
+    return applicationRequest<void>(
       withApiBase(`/admin/applications/${applicationId}/result`),
       {
         method: 'PUT',
@@ -69,8 +70,11 @@ export const adminApplicationsApi = {
   },
 
   delete(applicationId: string) {
-    return api<void>(withApiBase(`/admin/applications/${applicationId}`), {
-      method: 'DELETE',
-    });
+    return applicationRequest<void>(
+      withApiBase(`/admin/applications/${applicationId}`),
+      {
+        method: 'DELETE',
+      },
+    );
   },
 };
