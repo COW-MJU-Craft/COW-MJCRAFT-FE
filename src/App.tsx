@@ -8,6 +8,7 @@ import { ApplicationRouteMetadata } from './components/seo/RouteMetadata';
 import PageFallback from './components/ui/PageFallback';
 
 const AdminLayout = lazy(() => import('./components/layout/AdminLayout'));
+const ApplicationAccessGate = lazy(() => import('./components/application/application-access-gate'));
 const AboutPage = lazy(() => import('./pages/site/about/AboutPage'));
 const NoticesPage = lazy(() => import('./pages/site/notice/NoticesPage'));
 const NoticeDetailPage = lazy(() => import('./pages/site/notice/NoticeDetailPage'));
@@ -131,14 +132,16 @@ export default function App() {
             path="/admin/forms/:formId"
             element={<AdminFormDetailPage />}
           />
-          <Route
-            path="/admin/applications"
-            element={<AdminApplicationsListPage />}
-          />
-          <Route
-            path="/admin/applications/:formId/:applicationId"
-            element={<AdminApplicationDetailPage />}
-          />
+          <Route element={<ApplicationAccessGate />}>
+            <Route
+              path="/admin/applications"
+              element={<AdminApplicationsListPage />}
+            />
+            <Route
+              path="/admin/applications/:formId/:applicationId"
+              element={<AdminApplicationDetailPage />}
+            />
+          </Route>
         </Route>
       </Routes>
       {!hideFloatingSns && <FloatingSns />}

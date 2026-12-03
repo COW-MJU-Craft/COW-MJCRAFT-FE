@@ -1,3 +1,5 @@
+import { clearApplicationAccess } from './application-access';
+
 const TOKEN_KEY = import.meta.env.VITE_TOKEN_KEY ?? 'accessToken';
 const REFRESH_TOKEN_KEY = 'refreshToken';
 const USER_NAME_KEY = 'userName';
@@ -46,6 +48,7 @@ export function setAuth(payload: {
   refreshToken?: string | null;
   userName?: string | null;
 }) {
+  clearApplicationAccess();
   try {
     sessionStorage.setItem(TOKEN_KEY, payload.accessToken);
 
@@ -69,6 +72,7 @@ export function updateTokens(payload: {
   accessToken: string;
   refreshToken?: string | null;
 }) {
+  clearApplicationAccess();
   try {
     sessionStorage.setItem(TOKEN_KEY, payload.accessToken);
     if (payload.refreshToken && payload.refreshToken.trim()) {
@@ -80,6 +84,7 @@ export function updateTokens(payload: {
 }
 
 export function clearAuth() {
+  clearApplicationAccess();
   try {
     sessionStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(REFRESH_TOKEN_KEY);
